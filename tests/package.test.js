@@ -76,9 +76,9 @@ test("informe técnico: las nueve secciones, tabla de evidencias con hashes y lo
   let cursor = -1;
   for (const title of SECTIONS_TECH) { const at = html.indexOf(title); assert.ok(at > cursor, `sección ausente o desordenada: ${title}`); cursor = at; }
   for (const e of m.evidence) { assert.ok(html.includes(e.sha256), `hash de ${e.code}`); assert.ok(html.includes(e.filename), `archivo de ${e.code}`); }
-  assert.ok(html.includes(a.institutionLogo), "escudo institucional incrustado");
+  assert.ok(html.includes(a.institutionLogo), "logotipo institucional incrustado");
   assert.ok(html.includes(a.rastroLogo), "logotipo RASTRO CAPTURE incrustado");
-  assert.ok(html.indexOf(a.institutionLogo) < html.indexOf("1. Identificación"), "el escudo va en el encabezado");
+  assert.ok(html.indexOf(a.institutionLogo) < html.indexOf("1. Identificación"), "el logotipo va en el encabezado");
   assert.ok(html.indexOf(a.rastroLogo) > html.indexOf("9. Anexo"), "el logotipo RASTRO va en el pie");
   assert.ok(html.includes(a.previews["EV-0002"]), "vista previa de la captura en el anexo");
   assert.match(html, /RC-20261115-125700-A1B2C3/);
@@ -109,8 +109,8 @@ test("informe: los datos llevan su procedencia y las inferencias su fundamento",
   const model = buildReportModel(m, "tecnico");
   const rows = model.blocks.filter((b) => b.t === "kv").flatMap((b) => b.rows);
   const by = (label) => rows.filter((r) => r.label === label);
-  assert.ok(by("Unidad investigadora").every((r) => r.origin === "M"));
-  assert.ok(by("Número de diligencias").every((r) => r.origin === "M"));
+  assert.ok(by("Organización o equipo").every((r) => r.origin === "M"));
+  assert.ok(by("Referencia del caso").every((r) => r.origin === "M"));
   assert.ok(by("Identificador de la sesión").every((r) => r.origin === "A"));
   assert.ok(by("URL completa").every((r) => r.origin === "A"));
   const platform = by("Plataforma");
@@ -133,7 +133,7 @@ test("informe: los datos llevan su procedencia y las inferencias su fundamento",
   assert.match(html, /Procedencia de los datos/);
 });
 
-test("informe resumido: breve, con unidad, diligencias, recurso, operaciones, archivos, hashes, incidencias y paquete", () => {
+test("informe resumido: breve, con organización, referencia del caso, recurso, operaciones, archivos, hashes, incidencias y paquete", () => {
   const m = sampleManifest();
   const a = assets();
   const summary = reportHtml(m, { mode: "resumido", assets: a });
@@ -205,8 +205,8 @@ test("PDF técnico y resumido: estructura válida, A4, paginación, encabezado i
   assert.equal(strings.split("UNIDAD FICTICIA DE INVESTIGACI\u00d3N TECNOL\u00d3GICA").length - 1, t.pages, "encabezado en todas las páginas");
   for (const title of SECTIONS_TECH) assert.ok(strings.includes(Buffer.from(title, "latin1").toString("latin1")), title);
   for (const e of m.evidence) assert.ok(strings.replace(/\n/g, "").includes(e.sha256) || e.sha256.match(/.{1,29}/g).every((part) => strings.includes(part.slice(0, 20))), `hash de ${e.code} en el PDF`);
-  assert.equal((t.text.match(/\/Subtype \/Image/g) || []).length, 4, "escudo, logotipo RASTRO y dos vistas previas");
-  assert.equal((s.text.match(/\/Subtype \/Image/g) || []).length, 2, "escudo y logotipo RASTRO");
+  assert.equal((t.text.match(/\/Subtype \/Image/g) || []).length, 4, "logotipo institucional, logotipo RASTRO y dos vistas previas");
+  assert.equal((s.text.match(/\/Subtype \/Image/g) || []).length, 2, "logotipo institucional y logotipo RASTRO");
   assert.equal(technical.replaced, 1, "el emoji del texto se sustituye y se advierte");
   assert.ok(strings.includes("no representables"));
   assert.match(t.text, /\/CreationDate \(D:20261115130601Z\)/);

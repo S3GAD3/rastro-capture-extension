@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.5.1 — 2026-12-25
+
+- Textos de interfaz e informes con lenguaje neutro de investigación en fuentes abiertas.
+
 ## 0.5.0 — 2026-11-15
 
 Evolución de la 0.4.0: se conservan todas sus funciones de análisis, captura, descarga, perfiles, lote y grabación. Verificado con 49 pruebas unitarias y 150 comprobaciones end-to-end en Chromium real (las 67 de la 0.4.0 siguen pasando).

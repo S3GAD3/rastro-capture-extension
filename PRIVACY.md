@@ -7,8 +7,8 @@ RASTRO CAPTURE procesa localmente la pestaña que el usuario decide analizar. No
 | Dato | Dónde | Hasta cuándo |
 |---|---|---|
 | Evidencias, registro de actividad y catálogo de publicaciones | IndexedDB de la extensión | Hasta **Nueva sesión**, el borrado desde Configuración o la desinstalación |
-| Datos del expediente (referencia, diligencias, denominación, observaciones) | `chrome.storage.local` | Hasta **Nueva sesión** |
-| Perfil institucional y escudo | `chrome.storage.local` | Hasta que se borren desde Configuración |
+| Datos del expediente (referencia del caso, denominación, observaciones) | `chrome.storage.local` | Hasta **Nueva sesión** |
+| Perfil institucional y logotipo | `chrome.storage.local` | Hasta que se borren desde Configuración |
 | Preferencias | `chrome.storage.local` | Hasta **Borrar todos los datos** |
 
 Las copias en Descargas y los ZIP exportados son archivos del usuario: la extensión no los borra.

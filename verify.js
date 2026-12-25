@@ -34,7 +34,7 @@ function render(result, source) {
   $("#summary").innerHTML = [
     row("Origen examinado", source), row("Fecha y hora de la verificación", `${formatLocal(result.verifiedAt)} · ${result.verifiedAt} UTC`),
     result.reason ? row("Motivo", result.reason) : "",
-    m ? row("Manifiesto", `${m.path} · esquema ${m.schema}`) + row("SHA-256 del manifiesto examinado", m.sha256, true) + row("Paquete generado", `${m.generatedAt} UTC · ${m.tool?.name || ""} ${m.tool?.version || ""}`) + row("Sesión / referencia / diligencias", `${m.sessionId || "—"} / ${m.reference || "—"} / ${m.proceedings || "—"}`) + row("Evidencias declaradas", m.evidenceCount) : "",
+    m ? row("Manifiesto", `${m.path} · esquema ${m.schema}`) + row("SHA-256 del manifiesto examinado", m.sha256, true) + row("Paquete generado", `${m.generatedAt} UTC · ${m.tool?.name || ""} ${m.tool?.version || ""}`) + row("Sesión / referencia del caso", `${m.sessionId || "—"} / ${m.reference || "—"} / ${m.proceedings || "—"}`) + row("Evidencias declaradas", m.evidenceCount) : "",
     z ? row("SHA-256 del ZIP (calculado)", z.sha256, true) + row("Archivo .sha256 del ZIP", z.sidecar ? (z.sidecar.match ? "COINCIDE con la huella calculada" : `NO COINCIDE · declarado ${z.sidecar.expected}`) : "No aportado: no se ha comparado la huella del paquete completo") : "",
     row("Archivos examinados", result.total)
   ].join("");

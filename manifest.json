@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RASTRO CAPTURE",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Captura y preservación local de evidencias digitales de páginas web y redes sociales, con hashes SHA-256, informes y verificación de integridad. Kit RASTRO.",
   "minimum_chrome_version": "116",
   "permissions": [

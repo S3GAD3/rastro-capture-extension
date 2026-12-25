@@ -24,7 +24,7 @@
     </div>
     <div class="session-fields">
       <label>Referencia del expediente<input id="caseRef" maxlength="80" placeholder="Ej. EXP-2026-014" autocomplete="off"></label>
-      <label>N.º de diligencias<input id="caseProceedings" maxlength="80" placeholder="Ej. 1234/2026" autocomplete="off"></label>
+      <label>Referencia del caso<input id="caseProceedings" maxlength="80" placeholder="Ej. 1234/2026" autocomplete="off"></label>
     </div>
     <div id="sessionWarning" class="warning" hidden></div>
   </section>
@@ -125,17 +125,17 @@
         <summary><h2>Personalización institucional</h2><span class="badge badge-keep">SE CONSERVA</span></summary>
         <p class="help">Datos de tu unidad, reutilizables entre sesiones. Aparecen en el encabezado de los informes. Se guardan solo en este navegador.</p>
         <div class="logo-box">
-          <div id="logoPreview" class="logo-preview empty" aria-live="polite">Sin escudo</div>
+          <div id="logoPreview" class="logo-preview empty" aria-live="polite">Sin logotipo</div>
           <div class="logo-actions">
             <input type="file" id="logoFile" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" hidden>
-            <button id="logoChoose" class="button button-secondary button-small">Cargar escudo o logotipo</button>
+            <button id="logoChoose" class="button button-secondary button-small">Cargar logotipo</button>
             <button id="logoRemove" class="button button-ghost button-small" hidden>Eliminar</button>
             <small id="logoInfo" class="muted-small">PNG, JPG o SVG · máx. 5 MB</small>
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="instKeepLogo" checked> Conservar el escudo para futuras sesiones</label>
+        <label class="check"><input type="checkbox" id="instKeepLogo" checked> Conservar el logotipo para futuras sesiones</label>
         <div class="form-grid">
-          <label class="full">Unidad investigadora<input id="caseUnit" maxlength="160" placeholder="Denominación de la unidad" autocomplete="off"></label>
+          <label class="full">Organización o equipo<input id="caseUnit" maxlength="160" placeholder="Denominación de la unidad" autocomplete="off"></label>
           <label class="full">Dependencia o grupo<input id="instDepartment" maxlength="160" placeholder="Grupo, sección o dependencia" autocomplete="off"></label>
           <label>Identificador profesional<input id="caseInvestigator" maxlength="120" placeholder="TIP / carné profesional" autocomplete="off"></label>
           <label>Lugar de actuación (opcional)<input id="instPlace" maxlength="160" placeholder="Localidad" autocomplete="off"></label>
@@ -144,7 +144,7 @@
 
       <details class="panel fold" id="foldCase" open>
         <summary><h2>Datos del expediente</h2><span class="badge badge-case">SOLO ESTA SESIÓN</span></summary>
-        <p class="help">Datos específicos de esta investigación. Se vacían al iniciar una sesión nueva. La referencia y las diligencias se editan en la cabecera.</p>
+        <p class="help">Datos específicos de esta investigación. Se vacían al iniciar una sesión nueva. La referencia del caso se edita en la cabecera.</p>
         <div class="form-grid">
           <label class="full">Denominación de la investigación<input id="caseName" maxlength="160" placeholder="Nombre opcional" autocomplete="off"></label>
           <label class="full">Observaciones generales del investigador<textarea id="caseObservations" rows="4" maxlength="6000" placeholder="Circunstancias relevantes de la actuación. Figurarán en el informe como dato introducido manualmente."></textarea></label>
@@ -181,10 +181,10 @@
           <dt>Espacio usado por la extensión</dt><dd id="cfgUsage">—</dd>
           <dt>Entradas del registro de actividad</dt><dd id="cfgLog">—</dd>
         </dl>
-        <p class="help"><b>Qué permanece en este navegador:</b> las evidencias y su registro (hasta que inicies una sesión nueva), los datos del expediente en curso, el perfil institucional con su escudo y estas preferencias. Nada se envía a servidores. Las copias en Descargas y los ZIP exportados son archivos tuyos: la extensión no los borra.</p>
+        <p class="help"><b>Qué permanece en este navegador:</b> las evidencias y su registro (hasta que inicies una sesión nueva), los datos del expediente en curso, el perfil institucional con su logotipo y estas preferencias. Nada se envía a servidores. Las copias en Descargas y los ZIP exportados son archivos tuyos: la extensión no los borra.</p>
         <div class="stack">
           <button id="cfgClearSession" class="button button-secondary button-wide">Eliminar la sesión actual y sus evidencias</button>
-          <button id="cfgClearInstitution" class="button button-secondary button-wide">Borrar el perfil institucional y el escudo</button>
+          <button id="cfgClearInstitution" class="button button-secondary button-wide">Borrar el perfil institucional y el logotipo</button>
           <button id="cfgClearAll" class="button button-danger button-wide">Borrar todos los datos de la extensión</button>
         </div>
       </section>
@@ -200,7 +200,7 @@
           <li>Procesamiento local; sin telemetría ni servicios externos.</li>
           <li>No se leen ni exportan cookies, contraseñas ni tokens de sesión.</li>
           <li>No se eluden autenticación, controles de acceso ni DRM.</li>
-          <li>El escudo se rasteriza al cargarlo: un SVG nunca se guarda ni se incrusta con contenido activo.</li>
+          <li>El logotipo se rasteriza al cargarlo: un SVG nunca se guarda ni se incrusta con contenido activo.</li>
         </ul>
       </section>
 

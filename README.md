@@ -4,7 +4,7 @@
 
 Extensión para navegadores Chromium que captura, contextualiza y preserva contenido web y de redes sociales durante investigaciones OSINT/SOCMINT. Calcula el SHA-256 de cada archivo, registra las operaciones, genera informes institucionales y exporta un paquete de evidencias autocontenido y verificable. Todo el procesamiento es local.
 
-Versión 0.5.0. Optimizada para publicaciones, reels, vídeos y perfiles de Instagram y TikTok; funciona también en webs genéricas.
+Versión 0.5.1. Optimizada para publicaciones, reels, vídeos y perfiles de Instagram y TikTok; funciona también en webs genéricas.
 
 ## Finalidad técnica de las funciones
 
@@ -26,7 +26,7 @@ Versión 0.5.0. Optimizada para publicaciones, reels, vídeos y perfiles de Inst
 1. Descomprime el ZIP de la extensión.
 2. Abre `chrome://extensions` (o `edge://extensions`, `brave://extensions`, `opera://extensions`).
 3. Activa **Modo de desarrollador**.
-4. Pulsa **Cargar descomprimida** y selecciona la carpeta `rastro-capture-v0.5.0` (la que contiene `manifest.json`).
+4. Pulsa **Cargar descomprimida** y selecciona la carpeta `rastro-capture-v0.5.1` (la que contiene `manifest.json`).
 5. Fija el icono de RASTRO CAPTURE en la barra. Al pulsarlo se abre el panel lateral.
 
 Si actualizas desde la 0.4.0, carga la carpeta nueva en lugar de la anterior: las evidencias locales se conservan y los datos de la organización y del investigador pasan al perfil reutilizable («Personalización institucional» en el panel).
@@ -59,11 +59,11 @@ El panel tiene una cabecera fija con la **sesión activa** (identificador, núme
 
 En **INFORMES › Personalización institucional**:
 
-- **Logotipo de la organización** (en el panel, «Escudo o logotipo de la unidad»): PNG, JPG o SVG (máx. 5 MB). Puedes verlo, cambiarlo o eliminarlo. Al cargarlo se rasteriza a PNG: un SVG nunca se guarda ni se incrusta con contenido activo.
-- **Organización o equipo**, **departamento o grupo**, **identificador profesional** y **lugar** (opcional). En el panel aparecen como «Unidad investigadora», «Dependencia o grupo», «Identificador profesional» y «Lugar de actuación».
+- **Logotipo de la organización** (en el panel, «Logotipo de la organización»): PNG, JPG o SVG (máx. 5 MB). Puedes verlo, cambiarlo o eliminarlo. Al cargarlo se rasteriza a PNG: un SVG nunca se guarda ni se incrusta con contenido activo.
+- **Organización o equipo**, **departamento o grupo**, **identificador profesional** y **lugar** (opcional). En el panel aparecen como «Organización o equipo», «Dependencia o grupo», «Identificador profesional» y «Lugar de actuación».
 - **Conservar el logotipo para futuras sesiones**: si lo desmarcas, se borra al iniciar otra sesión.
 
-Estos datos son **reutilizables**. Los **datos del caso** (referencia, número de procedimiento —campo «Número de diligencias»—, denominación y observaciones generales) pertenecen solo a la sesión en curso y se vacían con **Nueva sesión**, para no arrastrar información de una investigación a otra. Todo se guarda únicamente en el navegador.
+Estos datos son **reutilizables**. Los **datos del caso** (referencia, número de procedimiento —campo «Referencia del caso»—, denominación y observaciones generales) pertenecen solo a la sesión en curso y se vacían con **Nueva sesión**, para no arrastrar información de una investigación a otra. Todo se guarda únicamente en el navegador.
 
 ## Generación de informes
 

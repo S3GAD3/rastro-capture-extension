@@ -856,11 +856,11 @@ async function newSession() {
 function renderLogo() {
   els.logoPreview.replaceChildren();
   els.logoRemove.hidden = !institutionLogo;
-  els.logoChoose.textContent = institutionLogo ? "Cambiar escudo o logotipo" : "Cargar escudo o logotipo";
-  if (!institutionLogo) { els.logoPreview.className = "logo-preview empty"; els.logoPreview.textContent = "Sin escudo"; return; }
+  els.logoChoose.textContent = institutionLogo ? "Cambiar logotipo" : "Cargar logotipo";
+  if (!institutionLogo) { els.logoPreview.className = "logo-preview empty"; els.logoPreview.textContent = "Sin logotipo"; return; }
   els.logoPreview.className = "logo-preview";
   const img = document.createElement("img");
-  img.src = institutionLogo; img.alt = "Escudo o logotipo de la unidad";
+  img.src = institutionLogo; img.alt = "Logotipo de la organización";
   els.logoPreview.append(img);
 }
 
@@ -875,13 +875,13 @@ els.logoFile.addEventListener("change", async () => {
     institutionLogo = result.dataUrl;
     renderLogo();
     els.logoInfo.textContent = `${result.format} · ${result.width}×${result.height} px · guardado en este navegador`;
-    setStatus("ready", "Escudo institucional cargado. Aparecerá en el encabezado de los informes.");
+    setStatus("ready", "Logotipo de la organización cargado. Aparecerá en el encabezado de los informes.");
   } catch (error) { setStatus("error", error.message); }
 });
 els.logoRemove.addEventListener("click", async () => {
   await ctx.removeLogo(); institutionLogo = ""; renderLogo();
   els.logoInfo.textContent = "PNG, JPG o SVG · máx. 5 MB";
-  setStatus("ready", "Escudo institucional eliminado.");
+  setStatus("ready", "Logotipo de la organización eliminado.");
 });
 
 // ------------------------------------------------------------------ Pestañas y configuración
@@ -908,7 +908,7 @@ els.cfgRevokeSites.addEventListener("click", async () => {
   await refreshConfig();
 });
 $("#cfgClearInstitution").addEventListener("click", async () => {
-  if (!confirm("¿Borrar el perfil institucional (unidad, dependencia, identificador, lugar) y el escudo guardados en este navegador?")) return;
+  if (!confirm("¿Borrar el perfil institucional (organización, dependencia, identificador, lugar) y el logotipo guardados en este navegador?")) return;
   await chrome.storage.local.remove([ctx.INSTITUTION_KEY, ctx.LOGO_KEY]);
   for (const el of [els.caseUnit, els.instDepartment, els.caseInvestigator, els.instPlace]) el.value = "";
   els.instKeepLogo.checked = true; institutionLogo = ""; renderLogo();
@@ -917,7 +917,7 @@ $("#cfgClearInstitution").addEventListener("click", async () => {
 });
 $("#cfgClearAll").addEventListener("click", () => perform(async () => {
   const count = (await store.listEvidence()).length;
-  if (!confirm(`¿Borrar TODOS los datos de RASTRO CAPTURE en este navegador?\n\nSe eliminarán ${count} evidencias, el registro, los datos del expediente, el perfil institucional, el escudo y las preferencias. Los archivos ya exportados o copiados en Descargas no se tocan.`)) return;
+  if (!confirm(`¿Borrar TODOS los datos de RASTRO CAPTURE en este navegador?\n\nSe eliminarán ${count} evidencias, el registro, los datos del expediente, el perfil institucional, el logotipo y las preferencias. Los archivos ya exportados o copiados en Descargas no se tocan.`)) return;
   await store.clearAll();
   await chrome.storage.local.clear();
   location.reload();

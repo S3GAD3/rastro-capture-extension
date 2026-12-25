@@ -325,10 +325,10 @@ class Layout {
     const top = PAGE_H - 26;
     let x = MARGIN.l;
     if (this.crest) { const s = Math.min(40 / this.crest.height, 90 / this.crest.width); const w = this.crest.width * s, hh = this.crest.height * s; this.drawImage(this.crest, x, top + 2 - (40 - hh) / 2, w, hh, ops); x += w + 9; }
-    const refs = [h.proceedings ? `Diligencias: ${h.proceedings}` : "", h.reference ? `Expediente: ${h.reference}` : "", h.sessionId ? `Sesión: ${h.sessionId}` : ""].filter(Boolean).map((t) => toWinAnsi(t).text.slice(0, 70));
+    const refs = [h.proceedings ? `Referencia del caso: ${h.proceedings}` : "", h.reference ? `Expediente: ${h.reference}` : "", h.sessionId ? `Sesión: ${h.sessionId}` : ""].filter(Boolean).map((t) => toWinAnsi(t).text.slice(0, 70));
     const rightW = Math.max(0, ...refs.map((t) => widthOf(t, "R", 7.5)));
     const unitW = PAGE_W - MARGIN.r - x - rightW - 12;
-    const unit = wrapText(toWinAnsi((h.unit || "Unidad investigadora no consignada").toUpperCase()).text, "B", 10, unitW).slice(0, 2);
+    const unit = wrapText(toWinAnsi((h.unit || "Organización o equipo no consignado").toUpperCase()).text, "B", 10, unitW).slice(0, 2);
     unit.forEach((line, i) => this.text(line, x, top - 9 - i * 12, "B", 10, COLOR.navy, ops));
     if (h.department) this.text(wrapText(toWinAnsi(h.department).text, "R", 8, unitW)[0], x, top - 9 - unit.length * 12, "R", 8, COLOR.muted, ops);
     refs.forEach((t, i) => this.text(t, PAGE_W - MARGIN.r - widthOf(t, "R", 7.5), top - 7 - i * 10, "R", 7.5, COLOR.text, ops));

@@ -25,8 +25,8 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 | 7 | Verificación posterior | Automática: verificador sobre ZIP, carpeta y archivos sueltos. |
 | 8 | Archivos modificados | Automática: cambio de un bit, archivo borrado, archivo añadido, manifiesto alterado. |
 | 9 | Logotipo RASTRO CAPTURE | Automática (carga de la imagen) y revisión visual de capturas de pantalla. |
-| 10 | Carga del escudo institucional | Automática: PNG, SVG con script (rasterizado, sin ejecución) y archivo no válido. |
-| 11 | Escudo en los informes | Automática: HTML y PDF. |
+| 10 | Carga del logotipo institucional | Automática: PNG, SVG con script (rasterizado, sin ejecución) y archivo no válido. |
+| 11 | Logotipo en los informes | Automática: HTML y PDF. |
 | 12 | Informe técnico | Automática: nueve secciones, contenido y enlaces. |
 | 13 | Informe resumido | Automática. |
 | 14 | HTML autónomo | Automática: apertura con `file://` sin ninguna petición de red ni infracción de CSP. |
@@ -44,7 +44,7 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - **Cuadros de permisos del navegador** («acceder a todos los sitios»): se simulan como concedidos.
 - **Instagram y TikTok reales**, con sesión iniciada.
 - **Chrome estable, Edge, Brave, Opera**.
-- **Diálogo «Guardar como PDF»** del navegador y selector de archivos del escudo y del verificador (en las pruebas los archivos se inyectan directamente).
+- **Diálogo «Guardar como PDF»** del navegador y selector de archivos del logotipo y del verificador (en las pruebas los archivos se inyectan directamente).
 
 ## Pruebas unitarias
 
@@ -77,7 +77,7 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - ✔ informe técnico: las nueve secciones, tabla de evidencias con hashes y logotipos incrustados
 - ✔ informes autónomos: sin scripts, sin recursos externos y con CSP restrictiva
 - ✔ informe: los datos llevan su procedencia y las inferencias su fundamento
-- ✔ informe resumido: breve, con unidad, diligencias, recurso, operaciones, archivos, hashes, incidencias y paquete
+- ✔ informe resumido: breve, con organización, referencia del caso, recurso, operaciones, archivos, hashes, incidencias y paquete
 - ✔ informe: el contenido de terceros y los campos manuales se escapan; los enlaces solo son http(s) o relativos al paquete
 - ✔ una imagen incrustada no válida no llega al HTML
 - ✔ PDF técnico y resumido: estructura válida, A4, paginación, encabezado institucional e imágenes incrustadas
@@ -142,7 +142,7 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - ✔ los datos de unidad e investigador de la v0.4.0 se adoptan como perfil institucional
 - ✔ un SVG se rasteriza a PNG al cargarlo (nunca se guarda con contenido activo) y su script no se ejecuta
 - ✔ un archivo que no es PNG, JPG ni SVG se rechaza con un mensaje claro
-- ✔ el escudo institucional (PNG) se carga, se visualiza y puede cambiarse o eliminarse
+- ✔ el logotipo institucional (PNG) se carga, se visualiza y puede cambiarse o eliminarse
 - ✔ la configuración institucional y los datos del expediente se guardan por separado y en local
 - ✔ la sección Evidencias lista cada archivo con tamaño, fecha, clase y SHA-256 completo
 - ✔ se puede añadir una observación a una evidencia ya capturada
@@ -179,8 +179,8 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - ✔ el paquete no contiene cookies ni credenciales de la sesión del navegador
 - ✔ informe_tecnico.html: se abre sin conexión, sin peticiones de red ni scripts, y cumple su CSP
 - ✔ informe_tecnico.html: todas las imágenes van incrustadas (9) y se visualizan
-- ✔ informe_tecnico.html: escudo institucional arriba y logotipo RASTRO CAPTURE en el pie
-- ✔ informe_tecnico.html: muestra unidad, diligencias, sesión, hashes y observación manual
+- ✔ informe_tecnico.html: logotipo institucional arriba y logotipo RASTRO CAPTURE en el pie
+- ✔ informe_tecnico.html: muestra organización, referencia del caso, sesión, hashes y observación manual
 - ✔ informe técnico: nueve secciones en orden
 - ✔ informe técnico: ficha de la publicación, hashtags, huellas y verificación
 - ✔ informe técnico: separa datos automáticos, manuales e inferidos, y fundamenta las inferencias
@@ -188,20 +188,20 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - ✔ informe técnico: los 30 enlaces a los archivos originales apuntan a ficheros del paquete
 - ✔ informe_resumido.html: se abre sin conexión, sin peticiones de red ni scripts, y cumple su CSP
 - ✔ informe_resumido.html: todas las imágenes van incrustadas (2) y se visualizan
-- ✔ informe_resumido.html: escudo institucional arriba y logotipo RASTRO CAPTURE en el pie
-- ✔ informe_resumido.html: muestra unidad, diligencias, sesión, hashes y observación manual
+- ✔ informe_resumido.html: logotipo institucional arriba y logotipo RASTRO CAPTURE en el pie
+- ✔ informe_resumido.html: muestra organización, referencia del caso, sesión, hashes y observación manual
 - ✔ informe resumido: secciones de actuación, recurso, operaciones, archivos, incidencias y paquete
 - ✔ el informe resumido es más breve que el técnico
 - ✔ informe_tecnico.pdf: PDF válido (qpdf), A4, 14 páginas con «Página n de N» en todas
-- ✔ informe_tecnico.pdf: contiene unidad, diligencias y los hashes de las evidencias
-- ✔ informe_tecnico.pdf: escudo y logotipo incrustados (35 imágenes)
+- ✔ informe_tecnico.pdf: contiene organización, referencia del caso y los hashes de las evidencias
+- ✔ informe_tecnico.pdf: logotipo institucional y logotipo RASTRO incrustados (35 imágenes)
 - ✔ informe_resumido.pdf: PDF válido (qpdf), A4, 3 páginas con «Página n de N» en todas
-- ✔ informe_resumido.pdf: contiene unidad, diligencias y los hashes de las evidencias
-- ✔ informe_resumido.pdf: escudo y logotipo incrustados (6 imágenes)
+- ✔ informe_resumido.pdf: contiene organización, referencia del caso y los hashes de las evidencias
+- ✔ informe_resumido.pdf: logotipo institucional y logotipo RASTRO incrustados (6 imágenes)
 
 ### Visor de informes · HTML autónomo, PDF e impresión
 
-- ✔ el visor muestra el informe técnico con estilos y escudo dentro de un marco sin scripts
+- ✔ el visor muestra el informe técnico con estilos y logotipo dentro de un marco sin scripts
 - ✔ el visor cambia al informe resumido con los mismos datos
 - ✔ el visor descarga el informe como PDF y como HTML autónomo
 - ✔ «Imprimir / Guardar como PDF» invoca la impresión del informe (no de la barra del visor)
@@ -211,7 +211,7 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 
 - ✔ ZIP exportado: resultado global ÍNTEGRO con 25 coincidencias correctas
 - ✔ ZIP exportado: la huella del ZIP coincide con su archivo .sha256
-- ✔ el verificador lee el manifiesto (sesión, referencia, diligencias)
+- ✔ el verificador lee el manifiesto (sesión, referencia del caso)
 - ✔ genera un informe HTML de verificación con fecha, resultado global y detalle
 - ✔ carpeta extraída: resultado ÍNTEGRO
 - ✔ carpeta manipulada: resultado global CON INCIDENCIAS
@@ -277,8 +277,8 @@ Las pruebas end-to-end cargan la extensión real contra un servidor local que **
 - ✔ se puede eliminar una evidencia antes de cerrar el paquete y la eliminación queda registrada
 - ✔ «Nueva sesión» crea un identificador distinto y vacía evidencias y registro
 - ✔ los datos del expediente no se arrastran a la sesión nueva
-- ✔ el perfil institucional y el escudo se conservan para futuras sesiones
+- ✔ el perfil institucional y el logotipo se conservan para futuras sesiones
 - ✔ la primera evidencia de la sesión nueva vuelve a numerarse desde EV-0001 y lleva su sesión
-- ✔ si se desmarca «conservar el escudo», se elimina al iniciar otra sesión
+- ✔ si se desmarca «conservar el logotipo», se elimina al iniciar otra sesión
 - ✔ «Borrar todos los datos» elimina sesión, expediente, perfil institucional y preferencias
 - ✔ el panel no produjo errores de JavaScript

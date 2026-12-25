@@ -7,9 +7,9 @@
 // por el investigador, I = inferido por la herramienta (con su fundamento).
 import { KIND_LABELS, FILE_CLASS_LABELS, EVIDENCE_ROOT, kindInfo, formatLocal, formatBytes } from "./paths.js";
 
-export const TOOL = { name: "RASTRO CAPTURE", version: "0.5.0", suite: "Kit RASTRO — Herramientas de Investigación de Fuentes Abiertas", author: "S3GAD3" };
+export const TOOL = { name: "RASTRO CAPTURE", version: "0.5.1", suite: "Kit RASTRO — Herramientas de Investigación de Fuentes Abiertas", author: "S3GAD3" };
 export const SCHEMA = "RASTRO-CAPTURE/3";
-export const REPORT_MODES = { tecnico: "Informe técnico completo", resumido: "Informe resumido para diligencias" };
+export const REPORT_MODES = { tecnico: "Informe técnico completo", resumido: "Informe resumido" };
 export const ORIGIN = {
   A: { label: "Automático", text: "Dato obtenido automáticamente por la herramienta durante la captura (URL, fechas del equipo, nombres de archivo, metadatos, tamaños, hashes, datos entregados por la plataforma al navegador)." },
   M: { label: "Manual", text: "Dato introducido manualmente por el investigador (identificación de la unidad y del expediente, notas y observaciones)." },
@@ -134,7 +134,7 @@ export function readmeText(manifest, { zipName = "", hasPdf = false, sumsName = 
 ${TOOL.suite} · Creado por ${TOOL.author}
 
 Sesión:        ${manifest.session.id || "(sin identificador)"}
-Diligencias:   ${manifest.case.proceedings || "(no consignadas)"}
+Referencia:    ${manifest.case.proceedings || "(no consignadas)"}
 Referencia:    ${manifest.case.reference || "(sin referencia)"}
 Generado:      ${manifest.generatedAt} (UTC) · ${manifest.generatedLocal}
 Evidencias:    ${manifest.summary.evidenceCount} archivos, ${manifest.summary.totalBytes} bytes
@@ -150,7 +150,7 @@ ${root}/
       datos-origen/         Fichas de análisis y datos JSON recibidos por la página.
   informes/
       informe_tecnico.html  Informe técnico completo (autónomo: se abre sin conexión).
-      informe_resumido.html Informe resumido para diligencias (autónomo).${hasPdf ? "\n      informe_tecnico.pdf   Versión PDF del informe técnico.\n      informe_resumido.pdf  Versión PDF del informe resumido." : ""}
+      informe_resumido.html Informe resumido (autónomo).${hasPdf ? "\n      informe_tecnico.pdf   Versión PDF del informe técnico.\n      informe_resumido.pdf  Versión PDF del informe resumido." : ""}
   registros/
       actividad.json        Cronología de las operaciones registradas por la herramienta e incidencias.
       actividad.csv         La misma cronología en CSV.
@@ -282,8 +282,8 @@ function actuationRows(manifest, full) {
   const s = manifest.session, c = manifest.case, inst = manifest.institution, env = manifest.environment || {};
   const off = Number.isFinite(s.utcOffsetMinutes) ? formatLocal("2000-01-01T00:00:00Z", s.utcOffsetMinutes).match(/\((UTC[^)]+)\)/)?.[1] : "";
   return rowsOf([
-    kv("Unidad investigadora", inst.unit, "M"), kv("Dependencia o grupo", inst.department, "M"),
-    kv("Número de diligencias", c.proceedings, "M"), kv("Referencia del expediente", c.reference, "M"), full ? kv("Denominación de la investigación", c.name, "M") : null,
+    kv("Organización o equipo", inst.unit, "M"), kv("Dependencia o grupo", inst.department, "M"),
+    kv("Referencia del caso", c.proceedings, "M"), kv("Referencia del expediente", c.reference, "M"), full ? kv("Denominación de la investigación", c.name, "M") : null,
     kv("Identificador profesional del investigador", inst.investigatorId, "M"), kv("Lugar de actuación", inst.place, "M"),
     kv("Identificador de la sesión", s.id, "A"),
     kv("Inicio de la sesión", s.startedAt ? [`${s.startedLocal} (hora local)`, `${s.startedAt} (UTC)`] : "", "A"),
@@ -568,14 +568,14 @@ export function renderReportHtml(model, assets = {}) {
   }
   const crest = dataImage(assets.institutionLogo);
   const rastro = dataImage(assets.rastroLogo);
-  const refLine = [h.proceedings ? `Diligencias ${h.proceedings}` : "", h.reference ? `Ref. ${h.reference}` : "", h.sessionId].filter(Boolean).join(" · ");
+  const refLine = [h.proceedings ? `Caso ${h.proceedings}` : "", h.reference ? `Ref. ${h.reference}` : "", h.sessionId].filter(Boolean).join(" · ");
   const pageCss = `@page{size:A4;margin:17mm 13mm 18mm;@top-left{content:${cssString(h.unit || TOOL.name)};font:8pt Arial,Helvetica,sans-serif;color:#5a6f86}@top-right{content:${cssString(refLine)};font:8pt Arial,Helvetica,sans-serif;color:#5a6f86}@bottom-left{content:${cssString(`${h.toolLine} · ${h.subtitle}`)};font:8pt Arial,Helvetica,sans-serif;color:#5a6f86}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial,Helvetica,sans-serif;color:#5a6f86}}`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <meta name="generator" content="${escapeHtml(h.toolLine)}">
 <title>${escapeHtml(h.subtitle)} · ${escapeHtml(h.proceedings || h.reference || h.sessionId || "sin referencia")}</title><style>${REPORT_CSS}${pageCss}</style></head><body><div class="sheet">
-<header class="doc-head">${crest ? `<div class="crest"><img src="${crest}" alt="Escudo o logotipo de la unidad"></div>` : ""}<div class="org"><div class="unit">${escapeHtml(h.unit || "Unidad investigadora no consignada")}</div>${h.department ? `<div class="dept">${escapeHtml(h.department)}</div>` : ""}</div>
-<div class="ref">${h.proceedings ? `<div><b>Diligencias:</b> ${escapeHtml(h.proceedings)}</div>` : ""}${h.reference ? `<div><b>Expediente:</b> ${escapeHtml(h.reference)}</div>` : ""}<div><b>Sesión:</b> ${escapeHtml(h.sessionId || "—")}</div><div>${escapeHtml(h.generated)}</div></div></header>
+<header class="doc-head">${crest ? `<div class="crest"><img src="${crest}" alt="Logotipo de la organización"></div>` : ""}<div class="org"><div class="unit">${escapeHtml(h.unit || "Organización o equipo no consignado")}</div>${h.department ? `<div class="dept">${escapeHtml(h.department)}</div>` : ""}</div>
+<div class="ref">${h.proceedings ? `<div><b>Referencia del caso:</b> ${escapeHtml(h.proceedings)}</div>` : ""}${h.reference ? `<div><b>Expediente:</b> ${escapeHtml(h.reference)}</div>` : ""}<div><b>Sesión:</b> ${escapeHtml(h.sessionId || "—")}</div><div>${escapeHtml(h.generated)}</div></div></header>
 <h1 class="doc-title">${escapeHtml(h.title)}</h1><p class="doc-sub">${escapeHtml(h.subtitle)} · generado con ${escapeHtml(h.toolLine)}</p>
 ${sections.map((s) => `<section id="${escapeHtml(s.id)}">${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ""}${s.body.join("")}</section>`).join("")}
 <footer class="doc-foot">${rastro ? `<img src="${rastro}" alt="RASTRO CAPTURE">` : ""}<span>Documento generado localmente por ${escapeHtml(h.toolLine)} — ${escapeHtml(TOOL.suite)} · Creado por ${escapeHtml(TOOL.author)}. Sin envío de datos a terceros.</span></footer>

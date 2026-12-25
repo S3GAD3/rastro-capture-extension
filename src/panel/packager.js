@@ -67,12 +67,12 @@ export async function buildPackage(collected, { includePdf = true, onProgress = 
   const docs = [];
   const doc = (path, role, mime, content) => docs.push({ path, role, mime, bytes: typeof content === "string" ? utf8Bytes(content) : content });
   doc("informes/informe_tecnico.html", "Informe técnico completo (HTML autónomo)", "text/html", renderReport(collected, "tecnico"));
-  doc("informes/informe_resumido.html", "Informe resumido para diligencias (HTML autónomo)", "text/html", renderReport(collected, "resumido"));
+  doc("informes/informe_resumido.html", "Informe resumido (HTML autónomo)", "text/html", renderReport(collected, "resumido"));
   let pdfError = "";
   if (includePdf) {
     try {
       doc("informes/informe_tecnico.pdf", "Informe técnico completo (PDF)", "application/pdf", renderReport(collected, "tecnico", "pdf"));
-      doc("informes/informe_resumido.pdf", "Informe resumido para diligencias (PDF)", "application/pdf", renderReport(collected, "resumido", "pdf"));
+      doc("informes/informe_resumido.pdf", "Informe resumido (PDF)", "application/pdf", renderReport(collected, "resumido", "pdf"));
     } catch (error) { pdfError = error?.message || String(error); }
   }
   doc("registros/actividad.json", "Cronología de operaciones e incidencias", "application/json", JSON.stringify({ schema: manifest.schema, sessionId: manifest.session.id, generatedAt: manifest.generatedAt, activityLog: manifest.activityLog, incidents: manifest.incidents }, null, 2));
